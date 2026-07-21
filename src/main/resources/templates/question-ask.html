@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>提问 - 农文旅基地</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div th:replace="common/fragments :: navbar"></div>
+
+<div class="container">
+    <div class="form-container" style="max-width:650px;">
+        <h2>❓ 农技问题咨询</h2>
+        <div th:replace="common/fragments :: alert"></div>
+        <form method="post" action="/question/ask">
+            <div class="form-group">
+                <label>问题分类 *</label>
+                <select name="category" required>
+                    <option value="PLANTING">🌿 种植技术</option>
+                    <option value="BREEDING">🐔 养殖技术</option>
+                    <option value="PEST_CONTROL">🐛 病虫害防治</option>
+                    <option value="WATER_FERTILIZER">💧 水肥管理</option>
+                    <option value="OTHER">📋 其他问题</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>问题标题 *</label>
+                <input type="text" name="title" placeholder="请简要描述你的问题" required>
+            </div>
+            <div class="form-group">
+                <label>问题详情 *</label>
+                <textarea name="content" rows="5" placeholder="请详细描述你遇到的种植/养殖问题，如作物品种、症状表现、种植环境等" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">提交问题</button>
+        </form>
+    </div>
+</div>
+
+<div th:replace="common/fragments :: footer"></div>
+
+</body>
+</html>

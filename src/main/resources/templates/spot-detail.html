@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${spot.name} + ' - 农文旅基地'">资源详情</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div th:replace="common/fragments :: navbar"></div>
+
+<div class="container">
+    <div th:replace="common/fragments :: alert"></div>
+
+    <div class="detail-container" th:if="${spot != null}">
+        <span class="badge" th:classappend="|badge-${spot.type == 'SCENIC' ? 'green' : spot.type == 'PRODUCT' ? 'blue' : 'orange'}|"
+              th:text="${spot.typeName}"></span>
+
+        <!-- 评分 -->
+        <span th:if="${spot.rating != null and spot.rating > 0}" style="margin-left:10px; color:#f0ad4e; font-size:18px;">
+            <span th:text="${spot.starDisplay}"></span>
+            <span th:text="${spot.rating} + '分'"></span>
+            <span th:if="${spot.reviewCount > 0}" th:text="'（' + ${spot.reviewCount} + '条评价）'" style="color:#999;font-size:15px;"></span>
+        </span>
+
+        <h1 th:text="${spot.name}" style="margin-top:10px;"></h1>
+
+        <!-- 价格 -->
+        <div th:if="${spot.priceDisplay != null}" style="color:#e74c3c; font-size:24px; font-weight:bold; margin-bottom:10px;">
+            <span th:text="${spot.priceDisplay}"></span>
+            <span th:if="${spot.priceUnit != null and spot.priceUnit.contains('晚')}" style="font-size:14px; color:#999; font-weight:normal;">（含双早）</span>
+        </div>
+
+        <p class="meta">
+            <span th:text="${#temporals.format(spot.createTime, 'yyyy-MM-dd')}"></span>
+            <span th:if="${spot.address != null}" th:text="' | 📍' + ${spot.address}" style="margin-left:15px;"></span>
+        </p>
+
+        <!-- 图片占位 -->
+        <div th:if="${spot.imageUrl != null}" style="text-align:center; margin:15px 0; background:#f0f0f0; border-radius:8px; padding:40px; color:#999; font-size:16px;">
+            🖼️ 图片：<span th:text="${spot.imageUrl}"></span>
+        </div>
+        <div th:if="${spot.imageUrl == null}" style="text-align:center; margin:15px 0; background:#f9f9f9; border-radius:8px; padding:40px; color:#ccc; font-size:16px;">
+            🖼️ 暂无图片
+        </div>
+
+        <p style="color:#666; margin-bottom:20px; font-size:18px;" th:text="${spot.description}"></p>
+        <hr style="margin:20px 0; border-color:#eee;">
+        <div class="content" th:text="${spot.detail}"></div>
+
+        <!-- 预约按钮 -->
+        <div style="text-align:center; margin-top:25px; padding-top:20px; border-top:1px solid #eee;">
+            <a href="/booking/create" class="btn btn-primary" style="width:auto; padding:12px 40px; display:inline-block;">
+                📅 立即预约
+            </a>
+        </div>
+    </div>
+
+    <p th:if="${spot == null}" style="text-align:center; color:#999; padding:40px;">内容不存在</p>
+
+    <!-- 用户评价区 -->
+    <div style="margin-top:30px;" th:if="${spot != null}">
+        <h3 style="color:#2d6a4f; margin-bottom:15px; font-size:22px;">💬 用户评价</h3>
+
+        <!-- 发表评价 -->
+        <div th:if="${session.loginUser != null}" style="background:white; border-radius:12px; padding:20px 25px;
+                    box-shadow:0 2px 10px rgba(0,0,0,0.06); margin-bottom:20px;">
+            <form th:action="@{/spots/{id}/review(id=${spot.id})}" method="post">
+                <div class="form-group">
+                    <label style="font-size:16px;">评分</label>
+                    <div style="display:flex; gap:5px; font-size:28px; cursor:pointer;" id="starRating">
+                        <span data-rating="1">☆</span>
+                        <span data-rating="2">☆</span>
+                        <span data-rating="3">☆</span>
+                        <span data-rating="4">☆</span>
+                        <span data-rating="5">☆</span>
+                    </div>
+                    <input type="hidden" name="rating" id="ratingInput" value="5">
+                </div>
+                <div class="form-group">
+                    <label style="font-size:16px;">评价内容</label>
+                    <textarea name="content" rows="3" placeholder="分享您的体验..." style="font-size:16px;"></textarea>
+                </div>
+                <button type="submit" class="btn btn-success">提交评价</button>
+            </form>
+        </div>
+
+        <!-- 评价列表 -->
+        <div th:if="${reviews != null and !reviews.empty}">
+            <div th:each="r : ${reviews}" style="background:white; border-radius:10px; padding:18px 22px;
+                        box-shadow:0 1px 8px rgba(0,0,0,0.05); margin-bottom:12px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <span>
+                        <strong th:text="${r.userName}" style="font-size:16px;"></strong>
+                        <span style="color:#f0ad4e; margin-left:8px; font-size:18px;" th:text="${r.starDisplay}"></span>
+                    </span>
+                    <span class="meta" th:text="${#temporals.format(r.createTime, 'yyyy-MM-dd HH:mm')}" style="font-size:14px;"></span>
+                </div>
+                <p th:if="${r.content != null}" th:text="${r.content}" style="color:#555; font-size:16px; line-height:1.7;"></p>
+                <p th:if="${r.content == null}" style="color:#999; font-size:14px;">用户未填写评价内容</p>
+            </div>
+        </div>
+
+        <p th:if="${reviews == null or reviews.empty}" style="text-align:center; color:#999; padding:20px; font-size:16px;">
+            暂无评价，<span th:if="${session.loginUser != null}">来做第一个评价吧！</span>
+            <span th:if="${session.loginUser == null}">请<a href="/login" style="color:#2d6a4f;">登录</a>后评价</span>
+        </p>
+    </div>
+
+    <div style="margin-top:20px;">
+        <a href="/spots" class="btn btn-sm" style="background:gray; color:white;">← 返回列表</a>
+    </div>
+</div>
+
+<div th:replace="common/fragments :: footer"></div>
+
+<script>
+// 星级评分交互
+(function() {
+    var stars = document.querySelectorAll('#starRating span');
+    var ratingInput = document.getElementById('ratingInput');
+    stars.forEach(function(star) {
+        star.addEventListener('click', function() {
+            var rating = this.getAttribute('data-rating');
+            ratingInput.value = rating;
+            stars.forEach(function(s, i) {
+                s.textContent = i < rating ? '★' : '☆';
+                s.style.color = i < rating ? '#f0ad4e' : '#ccc';
+            });
+        });
+        star.addEventListener('mouseover', function() {
+            var rating = this.getAttribute('data-rating');
+            stars.forEach(function(s, i) {
+                s.textContent = i < rating ? '★' : '☆';
+                s.style.color = i < rating ? '#f0ad4e' : '#ccc';
+            });
+        });
+    });
+    // 默认5星
+    stars.forEach(function(s) { s.textContent = '★'; s.style.color = '#f0ad4e'; });
+})();
+</script>
+
+</body>
+</html>

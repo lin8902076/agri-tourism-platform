@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文旅导览 - 农文旅基地</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div th:replace="common/fragments :: navbar"></div>
+
+<div th:replace="common/fragments :: alert"></div>
+
+<div class="container">
+    <div class="toolbar">
+        <h2 class="page-title">🏞️ 文旅资源导览</h2>
+    </div>
+
+    <!-- 搜索框 -->
+    <div style="margin-bottom:15px;">
+        <form action="/spots" method="get" style="display:flex; gap:8px;">
+            <input type="text" name="keyword" th:value="${keyword}" placeholder="搜索景点、农产品、活动..."
+                   style="flex:1; padding:10px 14px; border:1px solid #ddd; border-radius:6px; font-size:16px;">
+            <button type="submit" class="btn btn-success">🔍 搜索</button>
+            <a th:if="${keyword != null}" href="/spots" class="btn btn-sm" style="background:gray;color:white;">清除</a>
+        </form>
+    </div>
+
+    <!-- 分类筛选 -->
+    <div style="margin-bottom:20px; display: flex; gap:8px; flex-wrap:wrap;">
+        <a href="/spots" class="btn btn-sm" th:style="${currentType == ''} ? 'background:#2d6a4f;color:white;' : 'background:gray;color:white;'">全部</a>
+        <a href="/spots?type=SCENIC" class="btn btn-sm"
+           th:style="${currentType == 'SCENIC'} ? 'background:#2d6a4f;color:white;' : 'background:gray;color:white;'">🏞️ 景点</a>
+        <a href="/spots?type=PRODUCT" class="btn btn-sm"
+           th:style="${currentType == 'PRODUCT'} ? 'background:#2d6a4f;color:white;' : 'background:gray;color:white;'">🥬 农产品</a>
+        <a href="/spots?type=ACTIVITY" class="btn btn-sm"
+           th:style="${currentType == 'ACTIVITY'} ? 'background:#2d6a4f;color:white;' : 'background:gray;color:white;'">📖 研学活动</a>
+    </div>
+
+    <!-- 资源列表 -->
+    <div class="card-list" th:if="${spots != null and !spots.empty}">
+        <div class="card" th:each="s : ${spots}">
+            <span class="badge" th:classappend="|badge-${s.type == 'SCENIC' ? 'green' : s.type == 'PRODUCT' ? 'blue' : 'orange'}|"
+                  th:text="${s.typeName}"></span>
+            <h3 style="margin-top:8px;">
+                <a th:href="@{/spots/{id}(id=${s.id})}" th:text="${s.name}"></a>
+            </h3>
+            <p class="meta">
+                <span th:if="${s.starDisplay != null}" th:text="${s.starDisplay} + ' '"></span>
+                <span th:if="${s.rating != null and s.rating > 0}" th:text="${s.rating} + '分'"></span>
+                <span th:if="${s.reviewCount > 0}" th:text="' | ' + ${s.reviewCount} + '条评价'"></span>
+                <span th:if="${s.address != null}" th:text="' | 📍' + ${s.address}"></span>
+            </p>
+            <p class="excerpt" th:text="${s.description}"></p>
+            <p th:if="${s.priceDisplay != null}" style="color:#e74c3c; font-weight:bold; margin-top:8px; font-size:18px;"
+               th:text="${s.priceDisplay}"></p>
+        </div>
+    </div>
+    <p th:if="${spots == null or spots.empty}" style="text-align:center; color:#999; padding:40px;">
+        暂无相关内容
+    </p>
+</div>
+
+<div th:replace="common/fragments :: footer"></div>
+
+</body>
+</html>

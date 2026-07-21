@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>反馈管理 - 后台</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div th:replace="common/fragments :: navbar"></div>
+
+<div class="container">
+    <div class="toolbar">
+        <h2 class="page-title">💬 反馈管理</h2>
+        <a href="/admin" class="btn btn-sm" style="background:gray; color:white;">← 返回后台</a>
+    </div>
+
+    <div th:replace="common/fragments :: alert"></div>
+
+    <!-- 分类筛选 -->
+    <div style="margin-bottom:15px; display:flex; gap:8px; flex-wrap:wrap;">
+        <a href="/admin/feedbacks" class="btn btn-sm" style="background:gray;color:white;">全部</a>
+        <a href="/admin/feedbacks?category=SUGGESTION" class="btn btn-sm" style="background:gray;color:white;">💡 建议</a>
+        <a href="/admin/feedbacks?category=COMPLAINT" class="btn btn-sm" style="background:gray;color:white;">⚠️ 投诉</a>
+        <a href="/admin/feedbacks?category=PRAISE" class="btn btn-sm" style="background:gray;color:white;">👍 表扬</a>
+    </div>
+
+    <div th:each="f : ${feedbacks}" class="card" style="margin-bottom:20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <div>
+                <strong th:text="${f.userName}" style="font-size:16px;"></strong>
+                <span class="badge" th:classappend="|badge-${f.category == 'COMPLAINT' ? 'red' : f.category == 'PRAISE' ? 'green' : 'blue'}|"
+                      th:text="${f.categoryName}" style="margin-left:8px;"></span>
+                <span class="badge" th:classappend="${f.status == 'PROCESSED'} ? 'badge-green' : 'badge-orange'"
+                      th:text="${f.statusName}" style="margin-left:8px;"></span>
+                <span th:if="${f.contact != null}" style="margin-left:10px; color:#999; font-size:15px;"
+                      th:text="'联系方式：' + ${f.contact}"></span>
+            </div>
+            <span class="meta" th:text="${#temporals.format(f.createTime, 'yyyy-MM-dd HH:mm')}"></span>
+        </div>
+        <p style="color:#555; font-size:16px;" th:text="${f.content}"></p>
+
+        <!-- 已有回复 -->
+        <div th:if="${f.reply != null}" style="background:#f0f9f4; padding:12px; border-radius:6px; border-left:3px solid #52b788; margin-top:10px;">
+            <strong>已回复：</strong><span th:text="${f.reply}"></span>
+        </div>
+
+        <!-- 回复表单 -->
+        <div th:if="${f.status == 'PENDING'}">
+            <form method="post" action="/admin/feedbacks/reply" style="margin-top:12px; display:flex; gap:10px;">
+                <input type="hidden" name="id" th:value="${f.id}">
+                <input type="text" name="reply" placeholder="输入回复内容..." required
+                       style="flex:1; padding:8px 12px; border:1px solid #ddd; border-radius:6px; font-size:16px;">
+                <button type="submit" class="btn btn-success btn-sm">回复</button>
+            </form>
+        </div>
+    </div>
+
+    <p th:if="${feedbacks == null or feedbacks.empty}" style="text-align:center; color:#999; padding:40px; font-size:16px;">
+        暂无反馈记录
+    </p>
+</div>
+
+<div th:replace="common/fragments :: footer"></div>
+
+</body>
+</html>

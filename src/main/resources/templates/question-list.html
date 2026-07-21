@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的问答 - 农文旅基地</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div th:replace="common/fragments :: navbar"></div>
+
+<div class="container">
+    <div class="toolbar">
+        <h2 class="page-title">❓ 我的农技问答</h2>
+        <a href="/question/ask" class="btn btn-success">+ 我要提问</a>
+    </div>
+
+    <div th:replace="common/fragments :: alert"></div>
+
+    <div th:if="${questions != null and !questions.empty}">
+        <div class="card" th:each="q : ${questions}" style="margin-bottom:15px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 th:text="${q.title}" style="margin:0;"></h3>
+                <div style="display:flex; gap:6px;">
+                    <span class="badge" th:classappend="${q.category == 'PEST_CONTROL' ? 'badge-red' : q.category == 'BREEDING' ? 'badge-blue' : 'badge-green'}"
+                          th:text="${q.categoryName}"></span>
+                    <span class="badge" th:classappend="${q.status == 'CLOSED'} ? 'badge-green' : 'badge-orange'"
+                          th:text="${q.statusName}"></span>
+                </div>
+            </div>
+            <p class="meta" th:text="${#temporals.format(q.createTime, 'yyyy-MM-dd HH:mm')}"></p>
+            <p style="color:#555; margin-bottom:10px; font-size:16px;" th:text="${q.content}"></p>
+            <div th:if="${q.answer != null}" style="background:#f0f9f4; padding:12px; border-radius:6px; border-left:3px solid #52b788;">
+                <strong>👨‍🌾 专家回复：</strong>
+                <span th:text="${q.answer}"></span>
+            </div>
+        </div>
+    </div>
+    <p th:if="${questions == null or questions.empty}" style="text-align:center; color:#999; padding:40px; font-size:16px;">
+        暂无问答记录，<a href="/question/ask" style="color:#2d6a4f;">去提问</a>
+    </p>
+</div>
+
+<div th:replace="common/fragments :: footer"></div>
+
+</body>
+</html>

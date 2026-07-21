@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>订单管理 - 后台</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div th:replace="common/fragments :: navbar"></div>
+
+<div class="container">
+    <div class="toolbar">
+        <h2 class="page-title">📋 订单管理</h2>
+        <a href="/admin" class="btn btn-sm" style="background:gray; color:white;">← 返回后台</a>
+    </div>
+
+    <div th:replace="common/fragments :: alert"></div>
+
+    <!-- 状态筛选 -->
+    <div style="margin-bottom:15px; display:flex; gap:8px; flex-wrap:wrap;">
+        <a href="/admin/bookings" class="btn btn-sm" th:classappend="${currentStatus == ''} ? 'btn-success' : 'btn-sm'"
+           style="background:gray;color:white;">全部</a>
+        <a href="/admin/bookings?status=PENDING" class="btn btn-sm"
+           th:classappend="${currentStatus == 'PENDING'} ? 'btn-success' : 'btn-sm'"
+           style="background:gray;color:white;">⏳ 待确认</a>
+        <a href="/admin/bookings?status=CONFIRMED" class="btn btn-sm"
+           th:classappend="${currentStatus == 'CONFIRMED'} ? 'btn-success' : 'btn-sm'"
+           style="background:gray;color:white;">✅ 已确认</a>
+        <a href="/admin/bookings?status=CANCELLED" class="btn btn-sm"
+           th:classappend="${currentStatus == 'CANCELLED'} ? 'btn-success' : 'btn-sm'"
+           style="background:gray;color:white;">❌ 已取消</a>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>订单号</th>
+                    <th>用户</th>
+                    <th>类型</th>
+                    <th>项目</th>
+                    <th>日期</th>
+                    <th>人数</th>
+                    <th>单价</th>
+                    <th>总金额</th>
+                    <th>电话</th>
+                    <th>状态</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="b : ${bookings}">
+                    <td th:text="${b.id}"></td>
+                    <td th:text="${b.userName}"></td>
+                    <td th:text="${b.typeName}"></td>
+                    <td th:text="${b.itemName}"></td>
+                    <td th:text="${b.bookingDate}"></td>
+                    <td th:text="${b.personCount}"></td>
+                    <td th:text="${b.price != null ? '¥' + b.price : '--'}" style="color:#e74c3c; font-weight:bold;"></td>
+                    <td th:text="${b.totalAmount != null ? '¥' + b.totalAmount : '--'}" style="color:#e74c3c; font-weight:bold;"></td>
+                    <td th:text="${b.phone != null ? b.phone : '--'}"></td>
+                    <td>
+                        <span class="badge" th:classappend="|badge-${b.status == 'CONFIRMED' ? 'green' : b.status == 'CANCELLED' ? 'red' : 'orange'}|"
+                              th:text="${b.statusName}"></span>
+                    </td>
+                    <td>
+                        <a th:if="${b.status == 'PENDING'}" th:href="@{/admin/bookings/confirm/{id}(id=${b.id})}"
+                           class="btn btn-success btn-sm" onclick="return confirm('确认该订单吗？')">确认</a>
+                        <span th:if="${b.status != 'PENDING'}" style="color:#999;">--</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div th:replace="common/fragments :: footer"></div>
+
+</body>
+</html>

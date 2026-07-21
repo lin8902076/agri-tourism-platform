@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+
+<!-- ==================== 公共导航栏 ==================== -->
+<nav class="navbar" th:fragment="navbar">
+    <a href="/" class="logo">🌾 农文旅基地</a>
+    <ul class="nav-links">
+        <li><a href="/agri">📚 农技服务</a></li>
+        <li><a href="/spots">🏞️ 文旅导览</a></li>
+        <li><a href="/booking/create">📅 在线预约</a></li>
+        <li><a href="/question/ask">❓ 农技问答</a></li>
+        <li><a href="/feedback/submit">💬 意见反馈</a></li>
+        <th:block th:if="${session.loginUser != null}">
+            <li><a href="/bookings">📋 我的订单</a></li>
+            <li><a href="/user-center">👤 个人中心</a></li>
+            <th:block th:if="${session.loginUser.role == 'ADMIN'}">
+                <li><a href="/admin" style="color:#ffd700;">⚙️ 后台管理</a></li>
+            </th:block>
+            <li><a href="/logout">🚪 退出</a></li>
+        </th:block>
+        <th:block th:if="${session.loginUser == null}">
+            <li><a href="/login">🔑 登录</a></li>
+            <li><a href="/register">📝 注册</a></li>
+        </th:block>
+    </ul>
+</nav>
+
+<!-- ==================== 公共提示信息 ==================== -->
+<div th:fragment="alert" th:if="${success != null || error != null || info != null}">
+    <div th:if="${success != null}" class="alert alert-success" th:text="${success}"></div>
+    <div th:unless="${success != null}" th:if="${error != null}" class="alert alert-error" th:text="${error}"></div>
+    <div th:unless="${success != null or error != null}" th:if="${info != null}" class="alert alert-info" th:text="${info}"></div>
+</div>
+
+<!-- ==================== 公共页脚 ==================== -->
+<footer class="footer" th:fragment="footer">
+    <p>🌿 农文旅基地信息服务平台 © 2026 | 融合农业·文化·旅游于一体的综合服务</p>
+</footer>
+
+</body>
+</html>

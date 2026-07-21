@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Program Files/MySQL/**)",
+      "PowerShell(& \"C:\\\\Program Files\\\\MySQL\\\\MySQL Server 8.0\\\\bin\\\\mysql.exe\" -u root -plin123456 agri_tourism 2>&1)",
+      "PowerShell(cmd /c '\"C:\\\\Program Files\\\\MySQL\\\\MySQL Server 8.0\\\\bin\\\\mysql.exe\" -u root -plin123456 agri_tourism < \"c:\\\\Users\\\\26864\\\\Documents\\\\IdeaProjects\\\\agri-tourism\\\\sql\\\\migration-v3.sql\" 2>&1')",
+      "PowerShell(cmd /c '\"C:\\\\Program Files\\\\MySQL\\\\MySQL Server 8.0\\\\bin\\\\mysql.exe\" -u root -plin123456 agri_tourism -e \"SELECT id, name, type, price, price_unit FROM scenic_spot WHERE name LIKE ''%����%'';\" 2>&1')",
+      "PowerShell(cmd /c '\"C:\\\\Program Files\\\\MySQL\\\\MySQL Server 8.0\\\\bin\\\\mysql.exe\" -u root -plin123456 agri_tourism -e \"UPDATE scenic_spot SET price = 30.00, price_unit = ''Ԫ/��'' WHERE id = 1; UPDATE scenic_spot SET price = 25.00, price_unit = ''Ԫ/��'' WHERE id = 2; UPDATE scenic_spot SET price = 20.00, price_unit = ''Ԫ/��'' WHERE id = 3; UPDATE scenic_spot SET price = 50.00, price_unit = ''Ԫ/��'' WHERE id = 4; UPDATE scenic_spot SET price = 2.00, price_unit = ''Ԫ/ö'' WHERE id = 5; UPDATE scenic_spot SET price = 88.00, price_unit = ''Ԫ/��'' WHERE id = 6; SELECT id, name, price, price_unit FROM scenic_spot WHERE id <= 6;\" 2>&1')",
+      "PowerShell(cmd /c '\"C:\\\\Program Files\\\\MySQL\\\\MySQL Server 8.0\\\\bin\\\\mysql.exe\" -u root -plin123456 agri_tourism -e \"SELECT ''=== ��Ʊ\\(���������\\): '' AS category, name, CONCAT\\(''��'', price, ''/'', price_unit\\) AS price_display FROM scenic_spot WHERE type=''SCENIC'' AND name NOT LIKE ''%����%'' UNION ALL SELECT ''=== ����: '', name, CONCAT\\(''��'', price, ''/'', price_unit\\) FROM scenic_spot WHERE name LIKE ''%����%'' UNION ALL SELECT ''=== ��ժ: '', name, CONCAT\\(''��'', price, ''/'', price_unit\\) FROM scenic_spot WHERE type=''PRODUCT'' UNION ALL SELECT ''=== ��ѧ: '', name, CONCAT\\(''��'', price, ''/'', price_unit\\) FROM scenic_spot WHERE type=''ACTIVITY'';\" 2>&1')",
+      "PowerShell(cmd /c '\"C:\\\\Program Files\\\\MySQL\\\\MySQL Server 8.0\\\\bin\\\\mysql.exe\" -u root -plin123456 agri_tourism -e \"SELECT id, username, SUBSTRING\\(password, 1, 30\\) AS pwd_prefix FROM user;\" 2>&1')"
+    ]
+  }
+}

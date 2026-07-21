@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${article.title} + ' - 农文旅基地'">文章详情</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div th:replace="common/fragments :: navbar"></div>
+
+<div class="container">
+    <div class="detail-container" th:if="${article != null}">
+        <span class="badge" th:classappend="|badge-${article.type == 'WEATHER' ? 'red' : article.type == 'PEST_CONTROL' ? 'orange' : 'green'}|"
+              th:text="${article.typeName}"></span>
+        <h1 th:text="${article.title}" style="margin-top:10px;"></h1>
+        <p class="meta">
+            <span th:text="${#temporals.format(article.createTime, 'yyyy-MM-dd HH:mm')}"></span>
+            <span th:text="' | 👁 ' + ${article.viewCount} + '次浏览'" style="margin-left:15px;"></span>
+        </p>
+
+        <!-- 图片占位 -->
+        <div th:if="${article.imageUrl != null}" style="text-align:center; margin:15px 0; background:#f0f0f0; border-radius:8px; padding:40px; color:#999; font-size:16px;">
+            🖼️ 配图：<span th:text="${article.imageUrl}"></span>
+        </div>
+
+        <div class="content" th:text="${article.content}"></div>
+    </div>
+    <p th:if="${article == null}" style="text-align:center; color:#999; padding:40px; font-size:16px;">内容不存在</p>
+
+    <div style="margin-top:20px;">
+        <a href="/agri" class="btn btn-sm" style="background:gray; color:white;">← 返回列表</a>
+    </div>
+</div>
+
+<div th:replace="common/fragments :: footer"></div>
+
+</body>
+</html>

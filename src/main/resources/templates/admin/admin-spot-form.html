@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${spot != null ? '编辑资源' : '新增资源'} + ' - 后台'">文旅资源表单</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div th:replace="common/fragments :: navbar"></div>
+
+<div class="container">
+    <div class="form-container" style="max-width:700px;">
+        <h2 th:text="${spot != null ? '编辑文旅资源' : '新增文旅资源'}"></h2>
+        <div th:replace="common/fragments :: alert"></div>
+
+        <form method="post" action="/admin/spots/save">
+            <input type="hidden" name="id" th:value="${spot != null ? spot.id : ''}">
+
+            <div class="form-group">
+                <label>名称 *</label>
+                <input type="text" name="name" th:value="${spot != null ? spot.name : ''}" placeholder="请输入景点/农产品/活动名称" required>
+            </div>
+            <div class="form-group">
+                <label>类型 *</label>
+                <select name="type" required>
+                    <option value="">-- 请选择 --</option>
+                    <option value="SCENIC" th:selected="${spot != null and spot.type == 'SCENIC'}">🏞️ 景点</option>
+                    <option value="PRODUCT" th:selected="${spot != null and spot.type == 'PRODUCT'}">🥬 农产品</option>
+                    <option value="ACTIVITY" th:selected="${spot != null and spot.type == 'ACTIVITY'}">📖 研学活动</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>简介描述 *</label>
+                <textarea name="description" rows="3" placeholder="请输入简介（展示在列表页）" required
+                          th:text="${spot != null ? spot.description : ''}"></textarea>
+            </div>
+            <div class="form-group">
+                <label>详细内容</label>
+                <textarea name="detail" rows="8" placeholder="请输入详细讲解内容/科普知识（展示在详情页）"
+                          th:text="${spot != null ? spot.detail : ''}"></textarea>
+            </div>
+            <div style="display:flex; gap:15px;">
+                <div class="form-group" style="flex:1;">
+                    <label>价格（元）</label>
+                    <input type="number" name="priceStr" th:value="${spot != null ? spot.price : ''}"
+                           placeholder="如：30" step="0.01" min="0">
+                </div>
+                <div class="form-group" style="flex:1;">
+                    <label>价格单位</label>
+                    <input type="text" name="priceUnit" th:value="${spot != null ? spot.priceUnit : ''}"
+                           placeholder="如：元/人、元/斤、元/晚">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>配图URL</label>
+                <input type="text" name="imageUrl" th:value="${spot != null ? spot.imageUrl : ''}"
+                       placeholder="图片链接地址（如：/images/spots/xxx.jpg）">
+            </div>
+            <div class="form-group">
+                <label>地址/位置</label>
+                <input type="text" name="address" th:value="${spot != null ? spot.address : ''}"
+                       placeholder="如：基地东区A栋">
+            </div>
+            <button type="submit" class="btn btn-primary" th:text="${spot != null ? '保存修改' : '发布资源'}"></button>
+        </form>
+    </div>
+</div>
+
+<div th:replace="common/fragments :: footer"></div>
+
+</body>
+</html>

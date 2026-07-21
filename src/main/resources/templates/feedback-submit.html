@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>提交反馈 - 农文旅基地</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div th:replace="common/fragments :: navbar"></div>
+
+<div class="container">
+    <div class="form-container" style="max-width:650px;">
+        <h2>💬 意见反馈</h2>
+        <div th:replace="common/fragments :: alert"></div>
+        <form method="post" action="/feedback/submit">
+            <div class="form-group">
+                <label>反馈类型 *</label>
+                <select name="category" required>
+                    <option value="SUGGESTION">💡 建议</option>
+                    <option value="COMPLAINT">⚠️ 投诉</option>
+                    <option value="PRAISE">👍 表扬</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>反馈内容 *</label>
+                <textarea name="content" rows="5" placeholder="请详细描述您的意见、建议或问题..." required></textarea>
+            </div>
+            <div class="form-group">
+                <label>联系方式（选填）</label>
+                <input type="text" name="contact" placeholder="手机号或邮箱，方便我们回复联系">
+            </div>
+            <button type="submit" class="btn btn-primary">提交反馈</button>
+        </form>
+    </div>
+</div>
+
+<div th:replace="common/fragments :: footer"></div>
+
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>后台管理 - 农文旅基地</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .dash-card { transition: transform 0.2s, box-shadow 0.2s; }
+        .dash-card:hover, .dash-card:focus-visible { transform: translateY(-3px); box-shadow: 0 4px 20px rgba(0,0,0,0.15) !important; outline: none; }
+    </style>
+</head>
+<body>
+
+<div th:replace="common/fragments :: navbar"></div>
+
+<div class="container">
+    <h2 class="page-title" style="margin-bottom:20px;">⚙️ 管理员后台</h2>
+
+    <div th:replace="common/fragments :: alert"></div>
+
+    <!-- 数据概览卡片 -->
+    <div style="display:flex; gap:15px; margin-bottom:25px; flex-wrap:wrap;">
+        <div style="flex:1; min-width:160px; background:white; border-radius:12px; padding:20px 25px;
+                    box-shadow:0 2px 12px rgba(0,0,0,0.08); text-align:center;">
+            <span style="font-size:36px; display:block; margin-bottom:5px;">👥</span>
+            <div style="font-size:36px; font-weight:bold; color:#2d6a4f;" th:text="${userCount}">0</div>
+            <span style="font-size:17px; color:#888;">注册用户</span>
+        </div>
+        <div style="flex:1; min-width:160px; background:white; border-radius:12px; padding:20px 25px;
+                    box-shadow:0 2px 12px rgba(0,0,0,0.08); text-align:center;">
+            <span style="font-size:36px; display:block; margin-bottom:5px;">📋</span>
+            <div style="font-size:36px; font-weight:bold; color:#2d6a4f;" th:text="${bookingCount}">0</div>
+            <span style="font-size:17px; color:#888;">订单总数</span>
+        </div>
+        <div style="flex:1; min-width:160px; background:white; border-radius:12px; padding:20px 25px;
+                    box-shadow:0 2px 12px rgba(0,0,0,0.08); text-align:center;">
+            <span style="font-size:36px; display:block; margin-bottom:5px;">📝</span>
+            <div style="font-size:36px; font-weight:bold; color:#2d6a4f;" th:text="${articleCount}">0</div>
+            <span style="font-size:17px; color:#888;">农技文章</span>
+        </div>
+        <div style="flex:1; min-width:160px; background:white; border-radius:12px; padding:20px 25px;
+                    box-shadow:0 2px 12px rgba(0,0,0,0.08); text-align:center;">
+            <span style="font-size:36px; display:block; margin-bottom:5px;">⏳</span>
+            <div style="font-size:36px; font-weight:bold; color:#f0ad4e;" th:text="${pendingBookingCount}">0</div>
+            <span style="font-size:17px; color:#888;">待确认订单</span>
+        </div>
+        <div style="flex:1; min-width:160px; background:white; border-radius:12px; padding:20px 25px;
+                    box-shadow:0 2px 12px rgba(0,0,0,0.08); text-align:center;">
+            <span style="font-size:36px; display:block; margin-bottom:5px;">💬</span>
+            <div style="font-size:36px; font-weight:bold; color:#e74c3c;"
+                 th:text="${pendingFeedbackCount + pendingQuestionCount}">0</div>
+            <span style="font-size:17px; color:#888;">待处理反馈/问答</span>
+        </div>
+    </div>
+
+    <!-- 热门预约统计 + 管理菜单 并排 -->
+    <div style="display:flex; gap:25px; flex-wrap:wrap;">
+        <div class="table-container" style="flex:1; min-width:300px;">
+            <h3 style="color:#2d6a4f; margin-bottom:15px; font-size:20px;">📊 热门预约类型统计</h3>
+            <table th:if="${typeStats != null and !typeStats.empty}">
+                <thead>
+                    <tr><th>预约类型</th><th>订单数量</th></tr>
+                </thead>
+                <tbody>
+                    <tr th:each="stat : ${typeStats}">
+                        <td>
+                            <span th:switch="${stat['type']}">
+                                <span th:case="'TICKET'">🎫 门票预订</span>
+                                <span th:case="'PICKING'">🍓 采摘预约</span>
+                                <span th:case="'HOMESTAY'">🏡 民宿预订</span>
+                                <span th:case="'STUDY'">📖 研学预约</span>
+                                <span th:case="*" th:text="${stat['type']}"></span>
+                            </span>
+                        </td>
+                        <td th:text="${stat['cnt']}"></td>
+                    </tr>
+                </tbody>
+            </table>
+            <p th:if="${typeStats == null or typeStats.empty}" style="color:#999; font-size:16px; padding:15px;">暂无数据</p>
+        </div>
+
+        <!-- 管理菜单 -->
+        <div style="flex:2; min-width:450px; display:grid; grid-template-columns:repeat(3,1fr); gap:15px;">
+            <a href="/admin/users" style="background:white; border-radius:10px; padding:28px 20px; text-align:center;
+                text-decoration:none; color:#333; box-shadow:0 2px 12px rgba(0,0,0,0.08); transition:transform 0.2s,box-shadow 0.2s;"
+                class="dash-card">
+                <span style="font-size:36px; display:block; margin-bottom:10px;">👥</span>
+                <span style="font-size:18px; font-weight:bold; color:#2d6a4f;">用户管理</span>
+                <p style="font-size:14px; color:#999; margin-top:4px;">查看、管理注册用户</p>
+            </a>
+            <a href="/admin/agri" style="background:white; border-radius:10px; padding:28px 20px; text-align:center;
+                text-decoration:none; color:#333; box-shadow:0 2px 12px rgba(0,0,0,0.08); transition:transform 0.2s,box-shadow 0.2s;"
+                class="dash-card">
+                <span style="font-size:36px; display:block; margin-bottom:10px;">🌱</span>
+                <span style="font-size:18px; font-weight:bold; color:#2d6a4f;">农技内容管理</span>
+                <p style="font-size:14px; color:#999; margin-top:4px;">增删改查农技知识</p>
+            </a>
+            <a href="/admin/spots" style="background:white; border-radius:10px; padding:28px 20px; text-align:center;
+                text-decoration:none; color:#333; box-shadow:0 2px 12px rgba(0,0,0,0.08); transition:transform 0.2s,box-shadow 0.2s;"
+                class="dash-card">
+                <span style="font-size:36px; display:block; margin-bottom:10px;">🏞️</span>
+                <span style="font-size:18px; font-weight:bold; color:#2d6a4f;">文旅资源管理</span>
+                <p style="font-size:14px; color:#999; margin-top:4px;">管理景点/农产品/活动</p>
+            </a>
+            <a href="/admin/bookings" style="background:white; border-radius:10px; padding:28px 20px; text-align:center;
+                text-decoration:none; color:#333; box-shadow:0 2px 12px rgba(0,0,0,0.08); transition:transform 0.2s,box-shadow 0.2s;"
+                class="dash-card">
+                <span style="font-size:36px; display:block; margin-bottom:10px;">📋</span>
+                <span style="font-size:18px; font-weight:bold; color:#2d6a4f;">订单管理</span>
+                <p style="font-size:14px; color:#999; margin-top:4px;">查看、确认预约订单</p>
+            </a>
+            <a href="/admin/questions" style="background:white; border-radius:10px; padding:28px 20px; text-align:center;
+                text-decoration:none; color:#333; box-shadow:0 2px 12px rgba(0,0,0,0.08); transition:transform 0.2s,box-shadow 0.2s;"
+                class="dash-card">
+                <span style="font-size:36px; display:block; margin-bottom:10px;">❓</span>
+                <span style="font-size:18px; font-weight:bold; color:#2d6a4f;">问答管理</span>
+                <p style="font-size:14px; color:#999; margin-top:4px;">回复用户农技问题</p>
+            </a>
+            <a href="/admin/feedbacks" style="background:white; border-radius:10px; padding:28px 20px; text-align:center;
+                text-decoration:none; color:#333; box-shadow:0 2px 12px rgba(0,0,0,0.08); transition:transform 0.2s,box-shadow 0.2s;"
+                class="dash-card">
+                <span style="font-size:36px; display:block; margin-bottom:10px;">💬</span>
+                <span style="font-size:18px; font-weight:bold; color:#2d6a4f;">反馈管理</span>
+                <p style="font-size:14px; color:#999; margin-top:4px;">处理用户意见反馈</p>
+            </a>
+        </div>
+    </div>
+</div>
+
+<div th:replace="common/fragments :: footer"></div>
+
+</body>
+</html>

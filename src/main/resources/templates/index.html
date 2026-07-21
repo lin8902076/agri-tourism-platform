@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>农文旅基地信息服务平台</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- 导航栏 -->
+<div th:replace="common/fragments :: navbar"></div>
+
+<!-- 横幅 -->
+<div class="container">
+    <div class="hero">
+        <h1>🌾 欢迎来到农文旅基地信息服务平台</h1>
+        <p>智能农技服务 · 全景文旅导览 · 一站式预约预订 · 专业科普知识</p>
+    </div>
+
+    <!-- 提示信息 -->
+    <div th:replace="common/fragments :: alert"></div>
+
+    <!-- 功能入口 -->
+    <div class="feature-grid">
+        <a href="/agri" class="feature-card">
+            <span class="icon">🌱</span>
+            <h3>智能农技服务</h3>
+            <p>种植技术、病虫害防治、水肥管理、农事日历、气象预警</p>
+        </a>
+        <a href="/spots?type=SCENIC" class="feature-card">
+            <span class="icon">🏞️</span>
+            <h3>景点智能导览</h3>
+            <p>景点介绍、智能讲解、全天候自助查询</p>
+        </a>
+        <a href="/spots?type=PRODUCT" class="feature-card">
+            <span class="icon">🥬</span>
+            <h3>农产品科普</h3>
+            <p>品种介绍、种植流程、营养功效标准化展示</p>
+        </a>
+        <a href="/booking/create" class="feature-card">
+            <span class="icon">📅</span>
+            <h3>在线预约预订</h3>
+            <p>门票预订、果蔬采摘、民宿预订、研学报名</p>
+        </a>
+        <a href="/question/ask" class="feature-card">
+            <span class="icon">❓</span>
+            <h3>农技问答</h3>
+            <p>种植养殖问题咨询，专业农技人员在线解答</p>
+        </a>
+        <a href="/feedback/submit" class="feature-card">
+            <span class="icon">💬</span>
+            <h3>意见反馈</h3>
+            <p>投诉建议在线提交，及时处理跟踪回复</p>
+        </a>
+    </div>
+
+    <!-- 热门推荐 -->
+    <div th:if="${hotSpots != null and !hotSpots.empty}" style="margin-bottom:30px;">
+        <h2 style="color:#2d6a4f; margin-bottom:15px;">🔥 热门推荐</h2>
+        <div class="card-list">
+            <div class="card" th:each="s : ${hotSpots}">
+                <span class="badge" th:classappend="|badge-${s.type == 'SCENIC' ? 'green' : s.type == 'PRODUCT' ? 'blue' : 'orange'}|"
+                      th:text="${s.typeName}"></span>
+                <h3 style="margin-top:8px;">
+                    <a th:href="@{/spots/{id}(id=${s.id})}" th:text="${s.name}"></a>
+                </h3>
+                <p class="meta">
+                    <span th:if="${s.starDisplay != null}" th:text="${s.starDisplay} + ' '"></span>
+                    <span th:if="${s.rating != null and s.rating > 0}" th:text="${s.rating} + '分'"></span>
+                    <span th:if="${s.reviewCount > 0}" th:text="' | ' + ${s.reviewCount} + '条评价'"></span>
+                </p>
+                <p class="excerpt" th:text="${s.description}"></p>
+                <p th:if="${s.priceDisplay != null}" style="color:#e74c3c; font-weight:bold; margin-top:8px; font-size:18px;"
+                   th:text="${s.priceDisplay}"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 热门农技文章 -->
+    <div th:if="${hotArticles != null and !hotArticles.empty}" style="margin-bottom:30px;">
+        <h2 style="color:#2d6a4f; margin-bottom:15px;">📚 热门农技知识</h2>
+        <div class="card-list">
+            <div class="card" th:each="a : ${hotArticles}">
+                <span class="badge" th:classappend="|badge-${a.type == 'WEATHER' ? 'red' : a.type == 'PEST_CONTROL' ? 'orange' : 'green'}|"
+                      th:text="${a.typeName}"></span>
+                <h3 style="margin-top:8px;">
+                    <a th:href="@{/agri/{id}(id=${a.id})}" th:text="${a.title}"></a>
+                </h3>
+                <p class="meta">
+                    <span th:text="${#temporals.format(a.createTime, 'yyyy-MM-dd')}"></span>
+                    <span th:text="' | 👁 ' + ${a.viewCount} + '次浏览'"></span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 统计数据展示 -->
+    <div style="display:flex; gap:20px; flex-wrap:wrap; justify-content:center; margin-bottom:30px;">
+        <div class="feature-card" style="min-width:180px; max-width:220px;">
+            <span class="icon">🌿</span>
+            <h3>生态种植</h3>
+            <p>有机果蔬30+品种</p>
+        </div>
+        <div class="feature-card" style="min-width:180px; max-width:220px;">
+            <span class="icon">🐔</span>
+            <h3>林下养殖</h3>
+            <p>土鸡·山羊·兔子</p>
+        </div>
+        <div class="feature-card" style="min-width:180px; max-width:220px;">
+            <span class="icon">🏡</span>
+            <h3>田园民宿</h3>
+            <p>精品房间任选</p>
+        </div>
+        <div class="feature-card" style="min-width:180px; max-width:220px;">
+            <span class="icon">📖</span>
+            <h3>研学课程</h3>
+            <p>面向6-15岁青少年</p>
+        </div>
+    </div>
+</div>
+
+<!-- 页脚 -->
+<div th:replace="common/fragments :: footer"></div>
+
+</body>
+</html>

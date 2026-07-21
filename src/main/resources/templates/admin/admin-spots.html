@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文旅资源管理 - 后台</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div th:replace="common/fragments :: navbar"></div>
+
+<div class="container">
+    <div class="toolbar">
+        <h2 class="page-title">🏞️ 文旅资源管理</h2>
+        <div>
+            <a href="/admin" class="btn btn-sm" style="background:gray; color:white;">← 返回后台</a>
+            <a href="/admin/spots/create" class="btn btn-success btn-sm">+ 新增资源</a>
+        </div>
+    </div>
+
+    <div th:replace="common/fragments :: alert"></div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>名称</th>
+                    <th>类型</th>
+                    <th>简介</th>
+                    <th>创建时间</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="s : ${spots}">
+                    <td th:text="${s.id}"></td>
+                    <td th:text="${s.name}"></td>
+                    <td th:text="${s.typeName}"></td>
+                    <td th:text="${#strings.abbreviate(s.description, 30)}"></td>
+                    <td th:text="${#temporals.format(s.createTime, 'yyyy-MM-dd')}"></td>
+                    <td>
+                        <a th:href="@{/admin/spots/edit/{id}(id=${s.id})}" class="btn btn-warning btn-sm">编辑</a>
+                        <a th:href="@{/admin/spots/delete/{id}(id=${s.id})}" class="btn btn-danger btn-sm"
+                           onclick="return confirm('确定删除吗？')">删除</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div th:replace="common/fragments :: footer"></div>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>农技知识 - 农文旅基地</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div th:replace="common/fragments :: navbar"></div>
+
+<div th:replace="common/fragments :: alert"></div>
+
+<div class="container">
+    <div class="toolbar">
+        <h2 class="page-title">🌱 农技知识服务</h2>
+    </div>
+
+    <!-- 搜索框 -->
+    <div style="margin-bottom:15px;">
+        <form action="/agri" method="get" style="display:flex; gap:8px;">
+            <input type="text" name="keyword" th:value="${keyword}" placeholder="搜索农技知识..."
+                   style="flex:1; padding:10px 14px; border:1px solid #ddd; border-radius:6px; font-size:16px;">
+            <button type="submit" class="btn btn-success">🔍 搜索</button>
+            <a th:if="${keyword != null}" href="/agri" class="btn btn-sm" style="background:gray;color:white;">清除</a>
+        </form>
+    </div>
+
+    <!-- 分类筛选 -->
+    <div style="margin-bottom:20px; display: flex; gap:6px; flex-wrap:wrap;">
+        <a href="/agri" class="btn btn-sm" th:style="${currentType == ''} ? 'background:#2d6a4f;color:white;' : 'background:gray;color:white;'">全部</a>
+        <a href="/agri?type=PLANTING" class="btn btn-sm"
+           th:style="${currentType == 'PLANTING'} ? 'background:#2d6a4f;color:white;' : 'background:gray;color:white;'">🌿 种植技术</a>
+        <a href="/agri?type=BREEDING" class="btn btn-sm"
+           th:style="${currentType == 'BREEDING'} ? 'background:#2d6a4f;color:white;' : 'background:gray;color:white;'">🐔 养殖技术</a>
+        <a href="/agri?type=PEST_CONTROL" class="btn btn-sm"
+           th:style="${currentType == 'PEST_CONTROL'} ? 'background:#2d6a4f;color:white;' : 'background:gray;color:white;'">🐛 病虫害防治</a>
+        <a href="/agri?type=WATER_FERTILIZER" class="btn btn-sm"
+           th:style="${currentType == 'WATER_FERTILIZER'} ? 'background:#2d6a4f;color:white;' : 'background:gray;color:white;'">💧 水肥管理</a>
+        <a href="/agri?type=CALENDAR" class="btn btn-sm"
+           th:style="${currentType == 'CALENDAR'} ? 'background:#2d6a4f;color:white;' : 'background:gray;color:white;'">📅 农事日历</a>
+        <a href="/agri?type=WEATHER" class="btn btn-sm"
+           th:style="${currentType == 'WEATHER'} ? 'background:#2d6a4f;color:white;' : 'background:gray;color:white;'">⚠️ 气象预警</a>
+    </div>
+
+    <!-- 文章列表 -->
+    <div class="card-list" th:if="${articles != null and !articles.empty}">
+        <div class="card" th:each="a : ${articles}">
+            <span class="badge" th:classappend="|badge-${a.type == 'WEATHER' ? 'red' : a.type == 'PEST_CONTROL' ? 'orange' : 'green'}|"
+                  th:text="${a.typeName}"></span>
+            <h3 style="margin-top:8px;">
+                <a th:href="@{/agri/{id}(id=${a.id})}" th:text="${a.title}"></a>
+            </h3>
+            <p class="meta">
+                <span th:text="${#temporals.format(a.createTime, 'yyyy-MM-dd')}"></span>
+                <span th:text="' | 👁 ' + ${a.viewCount} + '次浏览'" style="margin-left:10px;"></span>
+            </p>
+            <p class="excerpt" th:text="${a.content}"></p>
+        </div>
+    </div>
+    <p th:if="${articles == null or articles.empty}" style="text-align:center; color:#999; padding:40px; font-size:16px;">
+        暂无相关内容
+    </p>
+</div>
+
+<div th:replace="common/fragments :: footer"></div>
+
+</body>
+</html>
